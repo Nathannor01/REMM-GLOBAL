@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HARBIDEX — Fast & Trusted Currency Exchange</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #cfebda;
+      color: #333;
+    }
+
+    /* Header */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .logo {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: #777;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f3f2f2;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero .lead {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #0070f3;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0059c1;
+    }
+
+    .btn-outline {
+      border: 2px solid #fff;
+      color: #fff;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4rem 1rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .rates-grid, .cards-grid, .market-grid, .footer-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .rates-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .rate-card {
+      background: #c4f3d9;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .rate-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .rate-value {
+      font-size: 1.4rem;
+      color: #0070f3;
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .market-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .market-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .market-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .market-body {
+      padding: 1rem;
+    }
+
+    .cta-section {
+      background: #0070f3;
+      color: #fff;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .cta-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #111;
+      color: #ccc;
+      padding: 2rem 1rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .f-col h4 {
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .f-col a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Nav */
+    @media (max-width: 768px) {
+      .main-nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: rgba(0,0,0,0.9);
+        width: 200px;
+        border-radius: 0 0 8px 8px;
+      }
+
+      .main-nav ul {
+        flex-direction: column;
+        display: none;
+        padding: 1rem;
+      }
+
+      .main-nav ul.open {
+        display: flex;
+      }
+
+      .main-nav li {
+        margin: 0.5rem 0;
+      }
+
+      .main-nav a {
+        color: #58a562;
+        font-size: 1rem;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="logo.jpg" alt="Harbidex logo" class="logo">
+        <div class="brand-text">
+          <span class="brand-name">HARBIDEX EXCHANGE</span>
+          <small class="brand-sub">Exchange All Currency,Cryptocurrencies & Digital Services</small>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation">
+        <ul>
+          <li><a href="index.html" class="active" target="_blank">Home</a></li>
+          <li><a href="services.html" target="_blank">Services</a></li>
+          <li><a href="marketplace.html" target="_blank">Marketplace</a></li>
+          <li><a href="extraservices.html" target="_blank">3D Animation</a></li>
+          <li><a href="portfolio.html" target="_blank">Portfolio</a></li>
+          <li><a href="faq.html" target="_blank">FAQ</a></li>
+          <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster="media/hero-poster.jpg">
+      <source src="VID.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <h1>Exchange money fast — secure payouts to NGN</h1>
+      <p class="lead">Buy & sell USD, GBP, EUR and more. Instant wallet and bank transfers — competitive rates, verified service.</p>
+
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-outline">See Services</a>
+        <a href="contact.html" class="btn btn-primary">Contact Support</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rates-section">
+    <div class="container">
+      <div class="rates-grid">
+        <div class="rate-card">
+          <div class="rate-title">USD → NGN</div>
+          <div id="rate-usd" class="rate-value">₦1500</div>
+        </div>
+        <div class="rate-card">
+          <div class="rate-title">EUR → NGN</div>
+          <div id="rate-eur" class="rate-value">₦1600</div>
+        </div>
+        <div class="rate-card">
+          <div class="rate-title">GBP → NGN</div>
+          <div id="rate-gbp" class="rate-value">₦1800</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-section">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon">💳</div>
+          <h3>PayPal & Wallets</h3>
+          <p>Fast conversions from PayPal, Payoneer, Wise into NGN.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🏦</div>
+          <h3>Bank / IBAN Deposit</h3>
+          <p>GBP/EUR/USD IBAN deposits and local bank payouts to NGN.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🌍</div>
+          <h3>Cash & Wire Transfers</h3>
+          <p>Western Union, MoneyGram collection and bank wires.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🛒</div>
+          <h3>Digital Marketplace</h3>
+          <p>Sell your owned digital services: numbers, logs, virtual accounts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section market-preview">
+    <div class="container">
+      <h2>Marketplace — Featured</h2>
+      <div class="market-grid">
+        <div class="market-card">
+          <img src="what.png" alt="">
+          <div class="market-body">
+            <h4>WhatsApp Number — Verified</h4>
+            <p class="muted">$8.00 — Delivery via WhatsApp</p>
+            <a href="marketplace.html" class="btn btn-primary small">View</a>
+          </div>
+        </div>
+        <div class="market-card">
+          <img src="fb.jpg" alt="">
+          <div class="market-body">
+            <h4>Facebook Log</h4>
+            <p class="muted">$12.00 — Email delivery</p>
+            <a href="marketplace.html" class="btn btn-primary small">View</a>
+          </div>
+        </div>
+        <div class="market-card">
+          <img src="gv.jpg" alt="">
+          <div class="market-body">
+            <h4>Google Voice Number</h4>
+            <p class="muted">$15.00 — Instant</p>
+            <a href="marketplace.html" class="btn btn-primary small">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container cta-inner">
+      <h2>Start your exchange now</h2>
+      <p class="lede">Drop your request and our team will reply fast with rates and instructions.</p>
+      <a href="contact.html" class="btn btn-outline">Request Quote</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="f-col">
+        <img src="media/logo.jpg" alt="logo" class="logo" style="height:30px;">
+        <p class="muted">HARBIDEX EXCHANGE — Currency exchange & digital services.</p>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <p><a href="mailto:ccntwise@gmail.com">ccntwise@gmail.com</a></p>
+        <p><a href="tel:+19845005769">+1 (984) 500-5769</a></p>
+      </div>
+      <div class="f-col">
+        <h4>Follow</h4>
+        <p>
+          <a href="https://wa.me/19845005769" target="_blank">WhatsApp</a><br>
+          <a href="https://www.tiktok.com/@harbidex_exchange" target="_blank">TikTok</a><br>
+          <a href="https://www.instagram.com/3danimator" target="_blank">Instagram</a>
+        </p>
+      </div>
+    </div>
+    <div class="container copyright">
+      <small>© <span id="year"></span> HARBIDEX EXCHANGE — All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Nav
+    const navToggle = document.querySelector(".nav-toggle");
+    const navMenu = document.querySelector(".main-nav ul");
+    navToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

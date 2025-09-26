@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — HARBIDEX Animations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .logo {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: #777;
+    }
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      margin: 0;
+      padding: 0;
+    }
+    .main-nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    .nav-toggle {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .section {
+      padding: 3rem 1rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .video-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .video-card video {
+      width: 100%;
+      border-radius: 6px;
+      outline: none;
+    }
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    @media (max-width: 768px) {
+      .main-nav ul {
+        display: none;
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+        padding: 1rem;
+        position: absolute;
+        right: 1rem;
+        top: 60px;
+      }
+      .main-nav ul.open { display: flex; }
+      .main-nav a { color: #fff; }
+      .nav-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="logo.jpg" alt="Harbidex logo" class="logo">
+        <div>
+          <span class="brand-name">HARBIDEX</span>
+          <small class="brand-sub">Exchange & Digital Services</small>
+        </div>
+      </a>
+      <nav class="main-nav" role="navigation">
+        <ul>
+          <li><a href="index.html" target="_blank">Home</a></li>
+          <li><a href="services.html" target="_blank">Services</a></li>
+          <li><a href="marketplace.html" target="_blank">Marketplace</a></li>
+          <li><a href="extraservices.html" target="_blank">3D Animation</a></li>
+          <li><a href="portfolio.html" class="active" target="_blank">Portfolio</a></li>
+          <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle">☰</button>
+    </div>
+  </header>
+
+  <!-- Portfolio -->
+  <section class="section">
+    <h1>My Animation Portfolio</h1>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls>
+          <source src="VID1.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <p>3D GAME TRAILER</p>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="VID2.mp4" type="video/mp4">
+        </video>
+        <p>3D CHARACTER MODELLING</p>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="VID3.mp4" type="video/mp4">
+        </video>
+        <p>BRB GAMING WITCH OVERLAY</p>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="VID4.mp4" type="video/mp4">
+        </video>
+        <p>STARTING SOON TWITCH OVERLAY</p>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="VID5.mp4" type="video/mp4">
+        </video>
+        <p>STREAM STARTING SOON TWITCH OVERLAY</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <span id="year"></span> HARBIDEX Exchange — All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector(".nav-toggle");
+    const navMenu = document.querySelector(".main-nav ul");
+    navToggle.addEventListener("click", () => navMenu.classList.toggle("open"));
+
+    // Year auto-update
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
